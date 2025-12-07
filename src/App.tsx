@@ -10,7 +10,6 @@ import Contact from "./pages/Contact";
 import BabyShoot from "./pages/BabyShoot";
 import CandidWedding from "./pages/CandidWedding";
 import Engagement from "./pages/Engagement";
-import Food from "./pages/Food";
 import Maternity from "./pages/Maternity";
 import PreWedding from "./pages/PreWedding";
 import Portraits from "./pages/Portraits";
@@ -31,7 +30,6 @@ const App = () => (
           <Route path="/baby-shoot" element={<BabyShoot />} />
           <Route path="/candid-wedding" element={<CandidWedding />} />
           <Route path="/engagement" element={<Engagement />} />
-          <Route path="/food" element={<Food />} />
           <Route path="/maternity" element={<Maternity />} />
           <Route path="/pre-wedding" element={<PreWedding />} />
           <Route path="/portraits" element={<Portraits />} />

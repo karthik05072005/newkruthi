@@ -29,14 +29,35 @@ const Contact = () => {
     e.preventDefault();
     setIsSubmitting(true);
 
-    // Simulate form submission
-    await new Promise(resolve => setTimeout(resolve, 1000));
+    // Format the message for WhatsApp
+    const whatsappMessage = `New Inquiry from Kruthi Captures Website:
+    
+Name: ${formData.name}
+Phone: ${formData.phone}
+Email: ${formData.email}
 
+Message:
+${formData.message}`;
+
+    // Encode the message for URL
+    const encodedMessage = encodeURIComponent(whatsappMessage);
+    
+    // WhatsApp business number (using the existing number from the contact info)
+    const whatsappNumber = "919743656533";
+    
+    // Create WhatsApp URL
+    const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
+    
+    // Open WhatsApp in a new tab
+    window.open(whatsappUrl, '_blank');
+    
+    // Show success message
     toast({
-      title: "Message Sent!",
-      description: "Thank you for reaching out. We'll get back to you within 24 hours.",
+      title: "Redirecting to WhatsApp!",
+      description: "We're opening WhatsApp to send your message. Please press send in WhatsApp to submit your inquiry.",
     });
 
+    // Reset form
     setFormData({ name: "", phone: "", email: "", message: "" });
     setIsSubmitting(false);
   };
@@ -123,10 +144,13 @@ const Contact = () => {
                   disabled={isSubmitting}
                   className="w-full"
                 >
-                  {isSubmitting ? "Sending..." : "Send Message"}
+                  {isSubmitting ? "Preparing WhatsApp..." : "Send via WhatsApp"}
                   <Send size={18} />
                 </Button>
               </form>
+              <p className="font-body text-xs text-muted-foreground mt-4 text-center">
+                By submitting this form, you'll be redirected to WhatsApp to send your message.
+              </p>
             </div>
 
             {/* Contact Info */}

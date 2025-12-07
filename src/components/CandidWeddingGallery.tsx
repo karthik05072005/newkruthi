@@ -1,102 +1,83 @@
 import { useState } from "react";
-import { X } from "lucide-react";
 
-const candidWeddingImageIds = [
-  "1YbwncTkd5gG9mAVoETKZ01WjFN3Nk92O",
-  "1VmbciIxmGpq27uI3XAvqETNbEnE9c5Jd",
-  "1xxT05kru1xnzNn13ow4xope4bIFruJ0w",
-  "1QyF8d0BQ9eT3U7_4FapyIsOY4RZDnbV9",
-  "1N-2MNsFP4MBmD6seEFJByYH0lfNUi5zb",
-  "1va09RXtmMm8QQ49BocWEgMThXPgKZ60A",
-  "12A0PTnz69YFZhCD894Ii1gcuJwzDR7kF",
-  "1d_wWn6iuJQaH7jUOv2Npj0-kmHavQxE0",
-  "17m_e_cIO8I3-6OQte0DgU7KonwAxg283",
-  "1B8MJNR8WI77Cvtrsz4yqUl7JQMJorzhT",
-  "1enlxvCiOdFggzgh_eDR1Z7jic-EWGMT3",
-  "1hdpEhjRdSZhkk3SjQXxgkbhofG0VBKYS",
-  "1zift9XNlLD6zSZj7qdtFSca1GaNNQePb",
-  "1AKMjflQSJddzkpi8E77vHEI5Phyor4Cc",
-  "1xRy6YLEOS3veuH2QFZ5nOJJMD8T4abzO",
-  "12MDafpEr-2hjo2qOmXF-5alHpDHnUNIL",
-  "1KodMy53EZP4aTCKFV2Q0jcLhomEBShCF",
-  "1CxxbdiymMZseDLdqi8jx0n5EA9H5r07n",
-  "1JWUgo5lHCixWhfYDN09FkEAHcqVdx-C9",
-  "1cXKfuVAsLPyGvLSbJzLBKliW3o1ziLek",
-  "1U-o2vm_jEETchWfsvoX1Yq7BXWWaAv1Z",
-  "1P4FJpCI461weC4I_35lFsLkUQJVb8gWq",
-  "15Jvjpu5FMOjKGEVj6ejMuk27MDV-5odO",
-  "1AczK7D6_i29-Wh4BN-QKJ2My2jDxXDG7",
-  "1cKrPxs1-rEdRSPWeMi0CY7d635rWw1Wu",
-  "1rssJeMKgmzfYtEeETtO-k_ntkqT0Q2mi",
-  "1xinnu2XRuL7RU7MNkbTzsUiGT3gznvGQ",
-  "1EQc81m8Yi6V3lwkafAAoVANNIDltBnLA",
-  "1SK8RdvJqS8T7ujn4amCcUgIJHXSXvMtO",
-  "1rtkpN5ZT9DnQa6Usf1LQx0JaitOUYnxq",
-  "1bOF8wF5mfpHS12sIDeocYIQcnDr4hmui",
-  "1IY9mtkIl6z4HUh08fh2dwat4-kGstNe_",
-  "10lTzXvKxJ1830O27Q04319431J0J0J0J",
-  "1QVu0-ijpFq1Rj0LKMcptJkdVtRTDpHuM",
-  "1Ia_o64_ReuKmvcr1oqIAKhYCEs6GoKWN",
-  "1LGec6LCFIoOEoxcU_FlngHtraCxzd1Am",
-  "19nm6fOw0PRL2KKqhp7LYg7N9G4KD7fM-",
-  "156TsJ3C-g2HqAmUNZYqyshqandnuPqrQ",
-  "1U941s354gVk0ucHQwN2pg3TIJ2VM0LBc",
-  "1vMYnGN4ThwXjwUiE-dUY5_QyxVzPdEFL",
-  "1EtbqcwpBozy8AmJWNmC0ruSODItjwfX7",
-  "1wl_0G2qjg613jATcTukPcOmpo5D5S6do",
-  "1EWNCjruxQn96NpPBcpdxyXVRMzTlpEJY",
-  "1GzJyG6eq5zwNDDjjyhqCAFYsK8NaE4d8",
-  "1rO9_GRzO5sLRaQnL_YqoPf3CFYeFsjEk",
-  "1Chr44iZg7tUIVCHyk_LH3gJUCYVRSWk-",
-  "1wdKwKvntrmUK279-GXh4yvFzSi21WJsU",
-  "1wOIvcUxdmD79-Tii-ZEaGHsvI12eXQ44",
-  "1JWIkMS-PryhFQYEP_6EYXkpNPaGNIU_M",
-  "1RhXxjbzr5EHAQ3uKeh1rSWZOC4AAs4Iq",
-  "1g_HdrjU9UKBzYcv2JQbkHyniKterXpAr",
-  "1Jj29GPd_jr4BMLXNmXRZQQrIEwkqvAZ3",
-  "1sE_fYQDDSt44XLWSq2wt-gfrspnxg7gW",
-  "1AfKfTt1BZdjk-isrPt2Ol4KQMtpiWb3A",
-  "1n4mPZplAi_4bQ7gmsWd_9kJ-0-U4OHKe",
-  "1845d3sbrhw8kezqOBt-mJCNlDw5cfJ3S",
-  "1dhA3ewbVr4hxMRs8TY_PXvNdC-9BQ1N4",
-  "1owachH4ms2574_TuZA9fr6iPedp22cR0",
-  "1a5TOlKRmpwnpKLBdbTjT4FOEbXXBqmyv",
-  "1GyYc7QkqI34XxlS0tQU8bMVIr3ZRIDlr",
-  "1RUvJzG7ugKuyvVnipy32lU0yYOOvu2Nf",
-  "1llGP1VvGqB_TdhQubkZuuMKInUrC9TQC",
+// Import all candid wedding images
+import image01 from "@/assets/candid-wedding/01 (9).jpg";
+import image01DSC00007 from "@/assets/candid-wedding/01DSC00007 (465).jpg";
+import image0E0A2095 from "@/assets/candid-wedding/0E0A2095.jpg";
+import image0E0A5615 from "@/assets/candid-wedding/0E0A5615.jpg";
+import image0E0A7994 from "@/assets/candid-wedding/0E0A7994.jpg";
+import image13 from "@/assets/candid-wedding/13 (4).jpg";
+import image3E0A5654 from "@/assets/candid-wedding/3E0A5654.jpg";
+import image4 from "@/assets/candid-wedding/4 (5).jpg";
+import imageDSC00544 from "@/assets/candid-wedding/DSC00544.jpg";
+import imageDSC01226 from "@/assets/candid-wedding/DSC01226.jpg";
+import imageDSC01357 from "@/assets/candid-wedding/DSC01357.jpg";
+import imageDSC06817 from "@/assets/candid-wedding/DSC06817.jpg";
+import imageDSC09211 from "@/assets/candid-wedding/DSC09211.jpg";
+import imageGUGUFUFYFUFYFUFUYF from "@/assets/candid-wedding/GUGUFUFYFUFYFUFUYF.jpg";
+import imageIMG20200228WA0133 from "@/assets/candid-wedding/IMG-20200228-WA0133.jpg";
+import imageIMG20200228WA0138 from "@/assets/candid-wedding/IMG-20200228-WA0138.jpg";
+import imageIMG20200228WA0146 from "@/assets/candid-wedding/IMG-20200228-WA0146.jpg";
+import image_DSC0373 from "@/assets/candid-wedding/_DSC0373.jpg";
+import image_DSC0444 from "@/assets/candid-wedding/_DSC0444.jpg";
+import image_DSC1619 from "@/assets/candid-wedding/_DSC1619.jpg";
+import image_DSC2120 from "@/assets/candid-wedding/_DSC2120.jpg";
+import image_DSC2365 from "@/assets/candid-wedding/_DSC2365.jpg";
+import image_DSC2554 from "@/assets/candid-wedding/_DSC2554.jpg";
+import image_DSC3955 from "@/assets/candid-wedding/_DSC3955.jpg";
+import image_DSC5400 from "@/assets/candid-wedding/_DSC5400.jpg";
+import image_DSC5786 from "@/assets/candid-wedding/_DSC5786.jpg";
+import image_DSC7303 from "@/assets/candid-wedding/_DSC7303.jpg";
+import imageMonika1 from "@/assets/candid-wedding/monika 1 (17).jpg";
+
+const candidWeddingImages = [
+  image01,
+  image01DSC00007,
+  image0E0A2095,
+  image0E0A5615,
+  image0E0A7994,
+  image13,
+  image3E0A5654,
+  image4,
+  imageDSC00544,
+  imageDSC01226,
+  imageDSC01357,
+  imageDSC06817,
+  imageDSC09211,
+  imageGUGUFUFYFUFYFUFUYF,
+  imageIMG20200228WA0133,
+  imageIMG20200228WA0138,
+  imageIMG20200228WA0146,
+  image_DSC0373,
+  image_DSC0444,
+  image_DSC1619,
+  image_DSC2120,
+  image_DSC2365,
+  image_DSC2554,
+  image_DSC3955,
+  image_DSC5400,
+  image_DSC5786,
+  image_DSC7303,
+  imageMonika1,
 ];
 
 const CandidWeddingGallery = () => {
   return (
     <div className="container mx-auto px-6 py-8">
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-        {candidWeddingImageIds.map((imageId, index) => {
-          // Using Google Drive thumbnail URL format
-          const imageUrl = `https://lh3.googleusercontent.com/d/${imageId}=w400-h400`;
-          
-          return (
-            <div
-              key={imageId}
-              className="group relative aspect-square overflow-hidden rounded-lg animate-scale-in"
-              style={{ animationDelay: `${(index % 8) * 50}ms` }}
-            >
-              <img
-                src={imageUrl}
-                alt={`Candid wedding ${index + 1}`}
-                className="w-full h-full object-cover"
-                onError={(e) => {
-                  const target = e.target as HTMLImageElement;
-                  // Fallback to direct Google Drive URL
-                  target.src = `https://drive.google.com/uc?id=${imageId}`;
-                  target.onerror = () => {
-                    // Final fallback to placeholder
-                    target.src = "https://placehold.co/400x400?text=Image+Not+Available";
-                  };
-                }}
-              />
-            </div>
-          );
-        })}
+        {candidWeddingImages.map((image, index) => (
+          <div
+            key={index}
+            className="group relative aspect-square overflow-hidden rounded-lg animate-scale-in"
+            style={{ animationDelay: `${(index % 8) * 50}ms` }}
+          >
+            <img
+              src={image}
+              alt={`Candid wedding ${index + 1}`}
+              className="w-full h-full object-cover"
+            />
+          </div>
+        ))}
       </div>
     </div>
   );

@@ -4,13 +4,17 @@ import { Button } from "@/components/ui/button";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import SectionHeading from "@/components/SectionHeading";
+import RotatingBabyShootImage from "@/components/RotatingBabyShootImage";
+import RotatingCandidWeddingImage from "@/components/RotatingCandidWeddingImage";
+import RotatingEngagementImage from "@/components/RotatingEngagementImage";
+import RotatingMaternityImage from "@/components/RotatingMaternityImage";
+import RotatingPreWeddingImage from "@/components/RotatingPreWeddingImage";
+import RotatingPortraitsImage from "@/components/RotatingPortraitsImage";
 
 import candidVideo from "@/assets/candid-video.jpg";
 import candidWedding from "@/assets/candid-wedding.jpg";
 import engagement from "@/assets/engagement.jpg";
 import portrait from "@/assets/portrait.jpg";
-import babyShoot from "@/assets/baby-shoot.jpg";
-import foodPhotography from "@/assets/food-photography.jpg";
 import preWedding from "@/assets/pre-wedding.jpg";
 import maternity from "@/assets/maternity.jpg";
 import events from "@/assets/events.jpg";
@@ -23,43 +27,38 @@ const services = [
   {
     title: "Baby Shoot",
     description: "Adorable baby portraits and milestone shoots that capture those precious early moments you'll treasure forever.",
-    image: babyShoot,
+    image: "rotating-baby", // Special identifier for rotating images
     link: "/baby-shoot"
   },
   {
     title: "Candid Wedding",
     description: "Natural, unposed moments captured with artistic flair. We become invisible observers, documenting genuine emotions and spontaneous joy.",
-    image: candidWedding,
+    image: "rotating-candid", // Special identifier for rotating images
     link: "/candid-wedding"
   },
   {
     title: "Engagement",
     description: "Celebrate your commitment with beautiful engagement photography that captures the excitement and love of this special milestone.",
-    image: engagement,
+    image: "rotating-engagement", // Special identifier for rotating images
     link: "/engagement"
-  },
-  {
-    title: "Food",
-    description: "Mouth-watering food photography for restaurants, caterers, and food brands that makes every dish look irresistible.",
-    image: foodPhotography,
-    link: "/food"
   },
   {
     title: "Maternity",
     description: "Beautiful maternity photography celebrating the journey of motherhood. Elegant, graceful, and deeply personal.",
-    image: maternity,
+    image: "rotating-maternity", // Special identifier for rotating images
     link: "/maternity"
   },
+
   {
     title: "Pre Wedding",
     description: "Romantic pre-wedding shoots at stunning locations. Tell your love story through creative concepts and breathtaking imagery.",
-    image: preWedding,
+    image: "rotating-pre-wedding", // Special identifier for rotating images
     link: "/pre-wedding"
   },
   {
     title: "Portraits",
     description: "Professional portrait sessions that reveal your personality and essence. From corporate headshots to artistic portraits.",
-    image: portrait,
+    image: "rotating-portraits", // Special identifier for rotating images
     link: "/portraits"
   },
 ];
@@ -97,11 +96,25 @@ const Services = () => {
                 style={{ animationDelay: `${(index % 6) * 100}ms` }}
               >
                 <div className="relative aspect-[4/3] overflow-hidden">
-                  <img
-                    src={service.image}
-                    alt={service.title}
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                  />
+                  {service.image === "rotating-baby" ? (
+                    <RotatingBabyShootImage />
+                  ) : service.image === "rotating-candid" ? (
+                    <RotatingCandidWeddingImage />
+                  ) : service.image === "rotating-engagement" ? (
+                    <RotatingEngagementImage />
+                  ) : service.image === "rotating-maternity" ? (
+                    <RotatingMaternityImage />
+                  ) : service.image === "rotating-pre-wedding" ? (
+                    <RotatingPreWeddingImage />
+                  ) : service.image === "rotating-portraits" ? (
+                    <RotatingPortraitsImage />
+                  ) : (
+                    <img
+                      src={service.image}
+                      alt={service.title}
+                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                    />
+                  )}
                   <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent opacity-60" />
                 </div>
                 <div className="p-6">

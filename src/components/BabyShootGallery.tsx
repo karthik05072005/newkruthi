@@ -1,49 +1,59 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
-const babyShootImageIds = [
-  "1xoR24E1YG0HhfSB97SseS0EkwLr6klG_",
-  "1GE_gsX-ao-RkrwGdMPSvkQaEu709oo1F",
-  "1SubehZVOtwuYU3kgE7gQT_XDO8koOA-7",
-  "15GotWaOX47qYVxvwtep8A4UjDIxot19H",
-  "1hzMO_XUCFDLfkBqjaDuYnXQqW12PWOkd",
-  "1t_3qEoWKoTHESbrJ6l0wqHdaXOZQokAZ",
-  "1AgOd2dKpZTHVre3e8KVv-Jt5WjQynloh",
-  "1-6axdKZFjO6yAPsqCqEb54N98U3FYEZI",
-  "1HxLG1hFenoiHW0s9FyT5Lvpi5OWwkOtt",
-  "1X0kt0yaZI1fM6fQlmJEp4qv1m9Qz9xh6",
+// Import all baby shoot images
+import image001 from "@/assets/baby-shoot/001.jpg";
+import image0E0A6062 from "@/assets/baby-shoot/0E0A6062.jpg";
+import image0E0A6131_1 from "@/assets/baby-shoot/0E0A6131_1.jpg";
+import image0E0A6231 from "@/assets/baby-shoot/0E0A6231 NEW.jpg";
+import image0E0A6350 from "@/assets/baby-shoot/0E0A6350 new.jpg";
+import image0E0A6483 from "@/assets/baby-shoot/0E0A6483 NEW NEW.jpg";
+import image0E0A8895 from "@/assets/baby-shoot/0E0A8895.jpg";
+import image3E0A0449 from "@/assets/baby-shoot/3E0A0449.jpg";
+import image3E0A5594 from "@/assets/baby-shoot/3E0A5594.jpg";
+import image3E0A9064 from "@/assets/baby-shoot/3E0A9064.jpg";
+import imageDSC05684 from "@/assets/baby-shoot/DSC05684.jpg";
+import imageDSC05856 from "@/assets/baby-shoot/DSC05856.jpg";
+import image_E0A2653 from "@/assets/baby-shoot/_E0A2653.jpg";
+import image_E0A3933 from "@/assets/baby-shoot/_E0A3933.jpg";
+import image_E0A4201 from "@/assets/baby-shoot/_E0A4201.jpg";
+import image_E0A4315 from "@/assets/baby-shoot/_E0A4315.jpg";
+
+const babyShootImages = [
+  image001,
+  image0E0A6062,
+  image0E0A6131_1,
+  image0E0A6231,
+  image0E0A6350,
+  image0E0A6483,
+  image0E0A8895,
+  image3E0A0449,
+  image3E0A5594,
+  image3E0A9064,
+  imageDSC05684,
+  imageDSC05856,
+  image_E0A2653,
+  image_E0A3933,
+  image_E0A4201,
+  image_E0A4315,
 ];
 
 const BabyShootGallery = () => {
   return (
     <div className="container mx-auto px-6 py-8">
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-        {babyShootImageIds.map((imageId, index) => {
-          // Using Google Drive thumbnail URL format (same as working galleries)
-          const imageUrl = `https://lh3.googleusercontent.com/d/${imageId}=w400-h400`;
-          
-          return (
-            <div
-              key={imageId}
-              className="relative aspect-square overflow-hidden rounded-lg animate-scale-in"
-              style={{ animationDelay: `${(index % 8) * 50}ms` }}
-            >
-              <img
-                src={imageUrl}
-                alt={`Baby shoot ${index + 1}`}
-                className="w-full h-full object-cover"
-                onError={(e) => {
-                  const target = e.target as HTMLImageElement;
-                  // Fallback to direct Google Drive URL (same as working galleries)
-                  target.src = `https://drive.google.com/uc?id=${imageId}`;
-                  target.onerror = () => {
-                    // Final fallback to placeholder
-                    target.src = "https://placehold.co/400x400?text=Image+Not+Available";
-                  };
-                }}
-              />
-            </div>
-          );
-        })}
+        {babyShootImages.map((image, index) => (
+          <div
+            key={index}
+            className="relative aspect-square overflow-hidden rounded-lg animate-scale-in"
+            style={{ animationDelay: `${(index % 8) * 50}ms` }}
+          >
+            <img
+              src={image}
+              alt={`Baby shoot ${index + 1}`}
+              className="w-full h-full object-cover"
+            />
+          </div>
+        ))}
       </div>
     </div>
   );
