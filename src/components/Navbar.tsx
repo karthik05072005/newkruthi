@@ -35,7 +35,7 @@ const Navbar = () => {
       <div className="container mx-auto px-6 flex items-center justify-between">
         {/* Logo */}
         <Link to="/" className="flex items-center gap-2 group">
-          <span className="font-script text-4xl text-primary transition-transform duration-300 group-hover:scale-110">
+          <span className="font-script text-4xl text-[hsl(43,74%,49%)] transition-transform duration-300 group-hover:scale-110">
             K
           </span>
           <div className="flex flex-col">
@@ -52,10 +52,10 @@ const Navbar = () => {
               key={link.path}
               to={link.path}
               className={cn(
-                "font-body text-sm tracking-wider uppercase transition-all duration-300 link-underline",
+                "font-body text-sm tracking-wider uppercase transition-all duration-300 link-underline-gold",
                 location.pathname === link.path
-                  ? "text-primary"
-                  : "text-muted-foreground hover:text-foreground"
+                  ? "text-[hsl(43,74%,49%)] font-semibold" // Gold color for active link
+                  : "text-[hsl(43,74%,49%)] hover:opacity-80" // Gold color as default with hover effect
               )}
             >
               {link.name}
@@ -65,7 +65,7 @@ const Navbar = () => {
 
         {/* Mobile Menu Button */}
         <button
-          className="md:hidden text-foreground p-2"
+          className="md:hidden text-[hsl(43,74%,49%)] p-2"
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
         >
           {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
@@ -88,8 +88,8 @@ const Navbar = () => {
               className={cn(
                 "font-body text-sm tracking-wider uppercase py-2 transition-colors duration-300",
                 location.pathname === link.path
-                  ? "text-primary"
-                  : "text-muted-foreground hover:text-foreground"
+                  ? "text-[hsl(43,74%,49%)] font-semibold" // Gold color for active link
+                  : "text-[hsl(43,74%,49%)] hover:opacity-80" // Gold color as default with hover effect
               )}
             >
               {link.name}

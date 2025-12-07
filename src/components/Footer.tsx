@@ -11,12 +11,12 @@ const Footer = () => {
           {/* Brand */}
           <div className="space-y-6">
             <Link to="/" className="flex items-center gap-2">
-              <span className="font-script text-5xl text-primary">K</span>
+              <span className="font-script text-5xl text-[hsl(43,74%,49%)]">K</span>
               <div className="flex flex-col">
                 <span className="font-display text-lg tracking-[0.2em] text-foreground">
                   KRUTHI CAPTURES
                 </span>
-                <span className="font-body text-xs text-primary italic">
+                <span className="font-body text-xs text-[hsl(43,74%,49%)] italic">
                   Thru our lens, ur life unfoldzzz…
                 </span>
               </div>
@@ -34,7 +34,7 @@ const Footer = () => {
                 <Link
                   key={item}
                   to={item === "Home" ? "/" : `/${item.toLowerCase().replace(" ", "-")}`}
-                  className="font-body text-sm text-muted-foreground hover:text-primary transition-colors duration-300"
+                  className="font-body text-sm text-muted-foreground hover:text-[hsl(43,74%,49%)] transition-colors duration-300"
                 >
                   {item}
                 </Link>
@@ -50,7 +50,7 @@ const Footer = () => {
                 <Link
                   key={item}
                   to="/services"
-                  className="font-body text-sm text-muted-foreground hover:text-primary transition-colors duration-300"
+                  className="font-body text-sm text-muted-foreground hover:text-[hsl(43,74%,49%)] transition-colors duration-300"
                 >
                   {item}
                 </Link>
@@ -64,20 +64,20 @@ const Footer = () => {
             <div className="flex flex-col gap-4">
               <a
                 href="tel:+919743656533"
-                className="flex items-center gap-3 font-body text-sm text-muted-foreground hover:text-primary transition-colors duration-300"
+                className="flex items-center gap-3 font-body text-sm text-muted-foreground hover:text-[hsl(43,74%,49%)] transition-colors duration-300"
               >
-                <Phone size={16} className="text-primary" />
+                <Phone size={16} className="text-[hsl(43,74%,49%)]" />
                 +91 97436 56533
               </a>
               <a
                 href="mailto:Krithicaptures@gmail.com"
-                className="flex items-center gap-3 font-body text-sm text-muted-foreground hover:text-primary transition-colors duration-300"
+                className="flex items-center gap-3 font-body text-sm text-muted-foreground hover:text-[hsl(43,74%,49%)] transition-colors duration-300"
               >
-                <Mail size={16} className="text-primary" />
+                <Mail size={16} className="text-[hsl(43,74%,49%)]" />
                 Krithicaptures@gmail.com
               </a>
               <div className="flex items-start gap-3 font-body text-sm text-muted-foreground">
-                <MapPin size={16} className="text-primary mt-0.5 flex-shrink-0" />
+                <MapPin size={16} className="text-[hsl(43,74%,49%)] mt-0.5 flex-shrink-0" />
                 <span>Bangalore, Karnataka, India</span>
               </div>
             </div>
@@ -91,7 +91,7 @@ const Footer = () => {
               href="https://instagram.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="w-10 h-10 rounded-full border border-border flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary transition-all duration-300"
+              className="w-10 h-10 rounded-full border border-border flex items-center justify-center text-muted-foreground hover:text-[hsl(43,74%,49%)] hover:border-[hsl(43,74%,49%)] transition-all duration-300"
             >
               <Instagram size={18} />
             </a>
@@ -99,7 +99,7 @@ const Footer = () => {
               href="https://facebook.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="w-10 h-10 rounded-full border border-border flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary transition-all duration-300"
+              className="w-10 h-10 rounded-full border border-border flex items-center justify-center text-muted-foreground hover:text-[hsl(43,74%,49%)] hover:border-[hsl(43,74%,49%)] transition-all duration-300"
             >
               <Facebook size={18} />
             </a>
@@ -107,7 +107,7 @@ const Footer = () => {
               href="https://youtube.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="w-10 h-10 rounded-full border border-border flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary transition-all duration-300"
+              className="w-10 h-10 rounded-full border border-border flex items-center justify-center text-muted-foreground hover:text-[hsl(43,74%,49%)] hover:border-[hsl(43,74%,49%)] transition-all duration-300"
             >
               <Youtube size={18} />
             </a>
@@ -115,7 +115,7 @@ const Footer = () => {
               href="https://wa.me/919743656533"
               target="_blank"
               rel="noopener noreferrer"
-              className="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-primary-foreground hover:scale-110 transition-transform duration-300"
+              className="w-10 h-10 rounded-full bg-[hsl(43,74%,49%)] flex items-center justify-center text-background hover:scale-110 transition-transform duration-300"
             >
               <MessageCircle size={18} />
             </a>
@@ -137,7 +137,7 @@ const Footer = () => {
         href="https://wa.me/919743656533"
         target="_blank"
         rel="noopener noreferrer"
-        className="fixed bottom-6 right-6 w-14 h-14 rounded-full bg-green-500 flex items-center justify-center text-foreground shadow-lg hover:scale-110 transition-transform duration-300 animate-pulse-glow z-40"
+        className="fixed bottom-6 right-6 w-14 h-14 rounded-full bg-[hsl(43,74%,49%)] flex items-center justify-center text-background shadow-lg hover:scale-110 transition-transform duration-300 animate-pulse-glow z-40"
       >
         <MessageCircle size={24} />
       </a>

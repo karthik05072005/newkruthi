@@ -40,15 +40,18 @@
     --peach: 22 85% 72%;
     --peach-light: 22 90% 85%;
     --gold: 43 74% 49%;
+    --gold-light: 43 80% 65%;
     --cream: 30 33% 93%;
     
     /* Gradients */
     --gradient-hero: linear-gradient(180deg, hsl(0 0% 0% / 0.3) 0%, hsl(0 0% 4%) 100%);
     --gradient-card: linear-gradient(135deg, hsl(0 0% 8%) 0%, hsl(0 0% 4%) 100%);
     --gradient-peach: linear-gradient(135deg, hsl(22 85% 72%) 0%, hsl(30 80% 65%) 100%);
+    --gradient-gold: linear-gradient(135deg, hsl(43 74% 49%) 0%, hsl(43 80% 65%) 100%);
     
     /* Shadows */
     --shadow-glow: 0 0 60px hsl(22 85% 72% / 0.15);
+    --shadow-gold: 0 0 30px hsl(43 74% 49% / 0.3);
     --shadow-card: 0 25px 50px -12px hsl(0 0% 0% / 0.5);
     
     /* Typography */
@@ -100,6 +103,11 @@
     background-image: var(--gradient-peach);
   }
 
+  .text-gradient-gold {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-gold);
+  }
+
   .bg-gradient-hero {
     background-image: var(--gradient-hero);
   }
@@ -108,8 +116,16 @@
     background-image: var(--gradient-card);
   }
 
+  .bg-gradient-gold {
+    background-image: var(--gradient-gold);
+  }
+
   .shadow-glow {
     box-shadow: var(--shadow-glow);
+  }
+
+  .shadow-gold {
+    box-shadow: var(--shadow-gold);
   }
 
   .shadow-card {
@@ -137,6 +153,10 @@
     animation: slideInRight 0.6s ease-out forwards;
   }
 
+  .animate-pulse-glow {
+    animation: pulseGlow 2s infinite;
+  }
+
   .hover-lift {
     @apply transition-all duration-500 ease-out;
   }
@@ -144,6 +164,11 @@
   .hover-lift:hover {
     @apply -translate-y-2;
     box-shadow: var(--shadow-glow);
+  }
+
+  .hover-lift-gold:hover {
+    @apply -translate-y-2;
+    box-shadow: var(--shadow-gold);
   }
 
   .hover-scale {
@@ -164,6 +189,19 @@
   }
 
   .link-underline:hover::after {
+    @apply w-full;
+  }
+
+  .link-underline-gold {
+    @apply relative;
+  }
+
+  .link-underline-gold::after {
+    content: '';
+    @apply absolute bottom-0 left-0 w-0 h-px bg-[hsl(43,74%,49%)] transition-all duration-300;
+  }
+
+  .link-underline-gold:hover::after {
     @apply w-full;
   }
 }
@@ -229,6 +267,18 @@
   to {
     opacity: 1;
     transform: translateX(0);
+  }
+}
+
+@keyframes pulseGlow {
+  0% {
+    box-shadow: 0 0 0 0 hsl(43 74% 49% / 0.4);
+  }
+  70% {
+    box-shadow: 0 0 0 12px hsl(43 74% 49% / 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 hsl(43 74% 49% / 0);
   }
 }
 

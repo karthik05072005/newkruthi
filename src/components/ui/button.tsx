@@ -18,6 +18,8 @@ const buttonVariants = cva(
         hero: "border-2 border-primary bg-transparent text-foreground hover:bg-primary hover:text-primary-foreground",
         premium: "bg-primary text-primary-foreground shadow-lg hover:shadow-xl hover:scale-105",
         elegant: "border border-border/50 bg-background/10 backdrop-blur-sm text-foreground hover:bg-foreground/10 hover:border-primary",
+        gold: "bg-[hsl(43,74%,49%)] text-background shadow-lg hover:shadow-xl hover:scale-105 hover:bg-[hsl(43,74%,42%)]",
+        goldOutline: "border-2 border-[hsl(43,74%,49%)] bg-transparent text-[hsl(43,74%,49%)] hover:bg-[hsl(43,74%,49%)] hover:text-background",
       },
       size: {
         default: "h-10 px-4 py-2",
