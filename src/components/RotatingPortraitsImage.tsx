@@ -1,32 +1,18 @@
 import { useState, useEffect, useRef } from "react";
 
-// Import all portrait images for the rotating display
-import image20210404DSC07108 from "@/assets/portrait/20210404-DSC07108.jpg";
-import image20210404DSC07671 from "@/assets/portrait/20210404-DSC07671.jpg";
-import image20210404DSC07686 from "@/assets/portrait/20210404-DSC07686.jpg";
-import imageDSC01538 from "@/assets/portrait/DSC01538.jpg";
-import image_DSC0994 from "@/assets/portrait/_DSC0994.jpg";
-import image_DSC1169 from "@/assets/portrait/_DSC1169.jpg";
-import image_DSC1172 from "@/assets/portrait/_DSC1172.jpg";
-import image_DSC5952 from "@/assets/portrait/_DSC5952.jpg";
-import image_DSC6393 from "@/assets/portrait/_DSC6393.jpg";
-import image_DSC6415 from "@/assets/portrait/_DSC6415.jpg";
-import image_DSC6431 from "@/assets/portrait/_DSC6431.jpg";
-import image_DSC6520 from "@/assets/portrait/_DSC6520.jpg";
+// Import all new portrait images for the rotating display
+import image_E0A3036 from "@/assets/portrait/_E0A3036.jpg";
+import image_E0A3070 from "@/assets/portrait/_E0A3070.jpg";
+import image_E0A3896 from "@/assets/portrait/_E0A3896.jpg";
+import image_V9A1250 from "@/assets/portrait/_V9A1250.jpg";
+import image_V9A1252 from "@/assets/portrait/_V9A1252.jpg";
 
 const portraitsImages = [
-  image20210404DSC07108,
-  image20210404DSC07671,
-  image20210404DSC07686,
-  imageDSC01538,
-  image_DSC0994,
-  image_DSC1169,
-  image_DSC1172,
-  image_DSC5952,
-  image_DSC6393,
-  image_DSC6415,
-  image_DSC6431,
-  image_DSC6520,
+  image_E0A3036,
+  image_E0A3070,
+  image_E0A3896,
+  image_V9A1250,
+  image_V9A1252,
 ];
 
 const RotatingPortraitsImage = () => {

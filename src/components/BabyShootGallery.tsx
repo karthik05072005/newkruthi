@@ -1,39 +1,49 @@
 import { useState, useEffect } from "react";
 
-// Import all baby shoot images
-import image001 from "@/assets/baby-shoot/001.jpg";
-import image0E0A6062 from "@/assets/baby-shoot/0E0A6062.jpg";
-import image0E0A6131_1 from "@/assets/baby-shoot/0E0A6131_1.jpg";
-import image0E0A6231 from "@/assets/baby-shoot/0E0A6231 NEW.jpg";
-import image0E0A6350 from "@/assets/baby-shoot/0E0A6350 new.jpg";
-import image0E0A6483 from "@/assets/baby-shoot/0E0A6483 NEW NEW.jpg";
-import image0E0A8895 from "@/assets/baby-shoot/0E0A8895.jpg";
+// Import all new baby shoot images
+import image00014 from "@/assets/baby-shoot/00014.jpg";
+import image01 from "@/assets/baby-shoot/01.jpg";
+import image0E0A6231NEW from "@/assets/baby-shoot/0E0A6231 NEW.jpg";
+import image0E0A62401 from "@/assets/baby-shoot/0E0A6240_1.jpg";
+import image0E0A6258New from "@/assets/baby-shoot/0E0A6258 new.jpg";
+import image0E0A8599 from "@/assets/baby-shoot/0E0A8599.jpg";
+import image0E0A8677 from "@/assets/baby-shoot/0E0A8677.jpg";
+import image0E0A8895New from "@/assets/baby-shoot/0E0A8895.jpg";
+import image1A40 from "@/assets/baby-shoot/1A-(40).jpg";
 import image3E0A0449 from "@/assets/baby-shoot/3E0A0449.jpg";
-import image3E0A5594 from "@/assets/baby-shoot/3E0A5594.jpg";
-import image3E0A9064 from "@/assets/baby-shoot/3E0A9064.jpg";
-import imageDSC05684 from "@/assets/baby-shoot/DSC05684.jpg";
-import imageDSC05856 from "@/assets/baby-shoot/DSC05856.jpg";
-import image_E0A2653 from "@/assets/baby-shoot/_E0A2653.jpg";
-import image_E0A3933 from "@/assets/baby-shoot/_E0A3933.jpg";
-import image_E0A4201 from "@/assets/baby-shoot/_E0A4201.jpg";
+import image3E0A12632 from "@/assets/baby-shoot/3E0A1263-2.jpg";
+import image3E0A1790ExposureGG from "@/assets/baby-shoot/3E0A1790-ExposureGG.jpg";
+import image3E0A9244 from "@/assets/baby-shoot/3E0A9244.jpg";
+import image3E0A9372 from "@/assets/baby-shoot/3E0A9372.jpg";
+import image3E0A9526 from "@/assets/baby-shoot/3E0A9526.jpg";
+import image3E0A9573 from "@/assets/baby-shoot/3E0A9573.jpg";
+import image3E0A9776 from "@/assets/baby-shoot/3E0A9776.jpg";
+import imageFBIMG1490014733112 from "@/assets/baby-shoot/FB_IMG_1490014733112.jpg";
+import imagePADIMAGE from "@/assets/baby-shoot/PAD IMAGE.jpg";
+import image_E0A3989 from "@/assets/baby-shoot/_E0A3989.jpg";
 import image_E0A4315 from "@/assets/baby-shoot/_E0A4315.jpg";
 
 const babyShootImages = [
-  image001,
-  image0E0A6062,
-  image0E0A6131_1,
-  image0E0A6231,
-  image0E0A6350,
-  image0E0A6483,
-  image0E0A8895,
+  image00014,
+  image01,
+  image0E0A6231NEW,
+  image0E0A62401,
+  image0E0A6258New,
+  image0E0A8599,
+  image0E0A8677,
+  image0E0A8895New,
+  image1A40,
   image3E0A0449,
-  image3E0A5594,
-  image3E0A9064,
-  imageDSC05684,
-  imageDSC05856,
-  image_E0A2653,
-  image_E0A3933,
-  image_E0A4201,
+  image3E0A12632,
+  image3E0A1790ExposureGG,
+  image3E0A9244,
+  image3E0A9372,
+  image3E0A9526,
+  image3E0A9573,
+  image3E0A9776,
+  imageFBIMG1490014733112,
+  imagePADIMAGE,
+  image_E0A3989,
   image_E0A4315,
 ];
 

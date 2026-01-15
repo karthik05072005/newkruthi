@@ -1,64 +1,124 @@
 import { useState } from "react";
 
-// Import all candid wedding images
-import image01 from "@/assets/candid-wedding/01 (9).jpg";
-import image01DSC00007 from "@/assets/candid-wedding/01DSC00007 (465).jpg";
-import image0E0A2095 from "@/assets/candid-wedding/0E0A2095.jpg";
-import image0E0A5615 from "@/assets/candid-wedding/0E0A5615.jpg";
-import image0E0A7994 from "@/assets/candid-wedding/0E0A7994.jpg";
-import image13 from "@/assets/candid-wedding/13 (4).jpg";
-import image3E0A5654 from "@/assets/candid-wedding/3E0A5654.jpg";
-import image4 from "@/assets/candid-wedding/4 (5).jpg";
-import imageDSC00544 from "@/assets/candid-wedding/DSC00544.jpg";
-import imageDSC01226 from "@/assets/candid-wedding/DSC01226.jpg";
-import imageDSC01357 from "@/assets/candid-wedding/DSC01357.jpg";
-import imageDSC06817 from "@/assets/candid-wedding/DSC06817.jpg";
-import imageDSC09211 from "@/assets/candid-wedding/DSC09211.jpg";
-import imageGUGUFUFYFUFYFUFUYF from "@/assets/candid-wedding/GUGUFUFYFUFYFUFUYF.jpg";
-import imageIMG20200228WA0133 from "@/assets/candid-wedding/IMG-20200228-WA0133.jpg";
-import imageIMG20200228WA0138 from "@/assets/candid-wedding/IMG-20200228-WA0138.jpg";
-import imageIMG20200228WA0146 from "@/assets/candid-wedding/IMG-20200228-WA0146.jpg";
-import image_DSC0373 from "@/assets/candid-wedding/_DSC0373.jpg";
-import image_DSC0444 from "@/assets/candid-wedding/_DSC0444.jpg";
-import image_DSC1619 from "@/assets/candid-wedding/_DSC1619.jpg";
-import image_DSC2120 from "@/assets/candid-wedding/_DSC2120.jpg";
-import image_DSC2365 from "@/assets/candid-wedding/_DSC2365.jpg";
+// Import all new candid wedding images
+import image00111_48 from "@/assets/candid-wedding/00111 (48).jpg";
+import image0012 from "@/assets/candid-wedding/0012.jpg";
+import image01DSC00007_268 from "@/assets/candid-wedding/01DSC00007 (268).jpg";
+import image01DSC00007_406 from "@/assets/candid-wedding/01DSC00007 (406).jpg";
+import image01DSC00007_446 from "@/assets/candid-wedding/01DSC00007 (446).jpg";
+import image0E0A0003 from "@/assets/candid-wedding/0E0A0003.jpg";
+import image0E0A0387 from "@/assets/candid-wedding/0E0A0387.jpg";
+import image0E0A0457 from "@/assets/candid-wedding/0E0A0457.jpg";
+import image0E0A0494 from "@/assets/candid-wedding/0E0A0494.jpg";
+import image0E0A1475 from "@/assets/candid-wedding/0E0A1475.jpg";
+import image0E0A1961 from "@/assets/candid-wedding/0E0A1961.jpg";
+import image0E0A2091 from "@/assets/candid-wedding/0E0A2091.jpg";
+import image0E0A3433 from "@/assets/candid-wedding/0E0A3433.jpg";
+import image0E0A6048 from "@/assets/candid-wedding/0E0A6048.jpg";
+import image0E0A6059 from "@/assets/candid-wedding/0E0A6059.jpg";
+import image0E0A9883 from "@/assets/candid-wedding/0E0A9883.jpg";
+import image13_4 from "@/assets/candid-wedding/13 (4).jpg";
+import image1A_1 from "@/assets/candid-wedding/1A (1).jpg";
+import image1A_22 from "@/assets/candid-wedding/1A (22).jpg";
+import image1A_26 from "@/assets/candid-wedding/1A (26).jpg";
+import image3E0A0360Edit from "@/assets/candid-wedding/3E0A0360-Edit.jpg";
+import image3E0A1177 from "@/assets/candid-wedding/3E0A1177.jpg";
+import image3E0A2381 from "@/assets/candid-wedding/3E0A2381.jpg";
+import image4_5 from "@/assets/candid-wedding/4 (5).jpg";
+import imageDSC00355 from "@/assets/candid-wedding/DSC00355.jpg";
+import imageDSC00555 from "@/assets/candid-wedding/DSC00555.jpg";
+import imageDSC01452 from "@/assets/candid-wedding/DSC01452.jpg";
+import imageGURU5333SGSGE_2 from "@/assets/candid-wedding/GURU5333SGSGE (2).jpg";
+import imageGURU5333SGSGE_3 from "@/assets/candid-wedding/GURU5333SGSGE (3).jpg";
+import imageGURU5333SGSGE_4 from "@/assets/candid-wedding/GURU5333SGSGE (4).jpg";
+import imageGURU5333SGSGE_6 from "@/assets/candid-wedding/GURU5333SGSGE (6).jpg";
+import imageGURU5928 from "@/assets/candid-wedding/GURU5928.jpg";
+import imageGURU6210 from "@/assets/candid-wedding/GURU6210.jpg";
+import imageGURU6332 from "@/assets/candid-wedding/GURU6332.jpg";
+import imageIMG20200228WA0051 from "@/assets/candid-wedding/IMG-20200228-WA0051.jpg";
+import imageUntitled1ERTUY from "@/assets/candid-wedding/Untitled-1ERTUY.jpg";
+import imageUntitled1new from "@/assets/candid-wedding/Untitled-1new.jpg";
+import imageUntitled1REYERY from "@/assets/candid-wedding/Untitled-1REYERY.jpg";
+import imageUntitled1ryerery from "@/assets/candid-wedding/Untitled-1ryerery.jpg";
+import imageUntitled45 from "@/assets/candid-wedding/Untitled-45.jpg";
+import image_DSC1282 from "@/assets/candid-wedding/_DSC1282.jpg";
+import image_DSC1445 from "@/assets/candid-wedding/_DSC1445.jpg";
+import image_DSC1520 from "@/assets/candid-wedding/_DSC1520.jpg";
+import image_DSC2161 from "@/assets/candid-wedding/_DSC2161.jpg";
+import image_DSC2217 from "@/assets/candid-wedding/_DSC2217.jpg";
+import image_DSC2455 from "@/assets/candid-wedding/_DSC2455.jpg";
+import image_DSC2481 from "@/assets/candid-wedding/_DSC2481.jpg";
 import image_DSC2554 from "@/assets/candid-wedding/_DSC2554.jpg";
-import image_DSC3955 from "@/assets/candid-wedding/_DSC3955.jpg";
-import image_DSC5400 from "@/assets/candid-wedding/_DSC5400.jpg";
-import image_DSC5786 from "@/assets/candid-wedding/_DSC5786.jpg";
-import image_DSC7303 from "@/assets/candid-wedding/_DSC7303.jpg";
-import imageMonika1 from "@/assets/candid-wedding/monika 1 (17).jpg";
+import image_DSC2643 from "@/assets/candid-wedding/_DSC2643.jpg";
+import image_DSC2735 from "@/assets/candid-wedding/_DSC2735.jpg";
+import image_DSC3191 from "@/assets/candid-wedding/_DSC3191.jpg";
+import image_DSC3252 from "@/assets/candid-wedding/_DSC3252.jpg";
+import image_E0A2661 from "@/assets/candid-wedding/_E0A2661.jpg";
+import image_E0A2990 from "@/assets/candid-wedding/_E0A2990.jpg";
+import image_E0A3006 from "@/assets/candid-wedding/_E0A3006.jpg";
+import image_E0A3349 from "@/assets/candid-wedding/_E0A3349.jpg";
+import image_E5A0805Exposure from "@/assets/candid-wedding/_E5A0805-Exposure.jpg";
+import image_E5A95132 from "@/assets/candid-wedding/_E5A9513-2.jpg";
 
 const candidWeddingImages = [
-  image01,
-  image01DSC00007,
-  image0E0A2095,
-  image0E0A5615,
-  image0E0A7994,
-  image13,
-  image3E0A5654,
-  image4,
-  imageDSC00544,
-  imageDSC01226,
-  imageDSC01357,
-  imageDSC06817,
-  imageDSC09211,
-  imageGUGUFUFYFUFYFUFUYF,
-  imageIMG20200228WA0133,
-  imageIMG20200228WA0138,
-  imageIMG20200228WA0146,
-  image_DSC0373,
-  image_DSC0444,
-  image_DSC1619,
-  image_DSC2120,
-  image_DSC2365,
+  image00111_48,
+  image0012,
+  image01DSC00007_268,
+  image01DSC00007_406,
+  image01DSC00007_446,
+  image0E0A0003,
+  image0E0A0387,
+  image0E0A0457,
+  image0E0A0494,
+  image0E0A1475,
+  image0E0A1961,
+  image0E0A2091,
+  image0E0A3433,
+  image0E0A6048,
+  image0E0A6059,
+  image0E0A9883,
+  image13_4,
+  image1A_1,
+  image1A_22,
+  image1A_26,
+  image3E0A0360Edit,
+  image3E0A1177,
+  image3E0A2381,
+  image4_5,
+  imageDSC00355,
+  imageDSC00555,
+  imageDSC01452,
+  imageGURU5333SGSGE_2,
+  imageGURU5333SGSGE_3,
+  imageGURU5333SGSGE_4,
+  imageGURU5333SGSGE_6,
+  imageGURU5928,
+  imageGURU6210,
+  imageGURU6332,
+  imageIMG20200228WA0051,
+  imageUntitled1ERTUY,
+  imageUntitled1new,
+  imageUntitled1REYERY,
+  imageUntitled1ryerery,
+  imageUntitled45,
+  image_DSC1282,
+  image_DSC1445,
+  image_DSC1520,
+  image_DSC2161,
+  image_DSC2217,
+  image_DSC2455,
+  image_DSC2481,
   image_DSC2554,
-  image_DSC3955,
-  image_DSC5400,
-  image_DSC5786,
-  image_DSC7303,
-  imageMonika1,
+  image_DSC2643,
+  image_DSC2735,
+  image_DSC3191,
+  image_DSC3252,
+  image_E0A2661,
+  image_E0A2990,
+  image_E0A3006,
+  image_E0A3349,
+  image_E5A0805Exposure,
+  image_E5A95132,
 ];
 
 const CandidWeddingGallery = () => {

@@ -1,68 +1,74 @@
 import { useState } from "react";
 import { X } from "lucide-react";
 
-// Import all pre-wedding images
-import image0E0A3180 from "@/assets/pre-wedding/0E0A3180.jpg";
-import image0E0A4520 from "@/assets/pre-wedding/0E0A4520.jpg";
-import image0E0A4623 from "@/assets/pre-wedding/0E0A4623.jpg";
-import imageDSC00672 from "@/assets/pre-wedding/DSC00672.jpg";
-import imageDSC00708 from "@/assets/pre-wedding/DSC00708.jpg";
-import imageDSC00755 from "@/assets/pre-wedding/DSC00755.jpg";
-import imageDSC01044 from "@/assets/pre-wedding/DSC01044.jpg";
-import imageDSC01175 from "@/assets/pre-wedding/DSC01175.jpg";
-import imageDSC01699 from "@/assets/pre-wedding/DSC01699.jpg";
-import imageDSC04120 from "@/assets/pre-wedding/DSC04120.jpg";
-import imageDSC04475 from "@/assets/pre-wedding/DSC04475.jpg";
-import imageDSC05068 from "@/assets/pre-wedding/DSC05068.jpg";
-import imageDSC06704 from "@/assets/pre-wedding/DSC06704.jpg";
-import image_DSC1462 from "@/assets/pre-wedding/_DSC1462.jpg";
-import image_DSC1654 from "@/assets/pre-wedding/_DSC1654.jpg";
-import image_DSC1835 from "@/assets/pre-wedding/_DSC1835.jpg";
-import image_DSC2001 from "@/assets/pre-wedding/_DSC2001.jpg";
-import image_DSC2108 from "@/assets/pre-wedding/_DSC2108.jpg";
-import image_DSC2227 from "@/assets/pre-wedding/_DSC2227.jpg";
-import image_DSC6694 from "@/assets/pre-wedding/_DSC6694.jpg";
-import image_DSC6920 from "@/assets/pre-wedding/_DSC6920.jpg";
-import image_DSC7284 from "@/assets/pre-wedding/_DSC7284.jpg";
-import image_DSC7535 from "@/assets/pre-wedding/_DSC7535.jpg";
-import image_DSC7614 from "@/assets/pre-wedding/_DSC7614.jpg";
-import image_E0A0448 from "@/assets/pre-wedding/_E0A0448.jpg";
-import image_E0A0532 from "@/assets/pre-wedding/_E0A0532.jpg";
-import image_E0A0802Edit from "@/assets/pre-wedding/_E0A0802-Edit.jpg";
-import image_E0A3041ED from "@/assets/pre-wedding/_E0A3041ED.jpg";
-import image_E0A7153g from "@/assets/pre-wedding/_E0A7153g.jpg";
+// Import all new pre-wedding images
+import image01 from "@/assets/pre-wedding/01.jpg";
+import image042 from "@/assets/pre-wedding/04 (2).jpg";
+import image053 from "@/assets/pre-wedding/05 (3).jpg";
+import image13 from "@/assets/pre-wedding/13.jpg";
+import image18 from "@/assets/pre-wedding/18.jpg";
+import image1A34 from "@/assets/pre-wedding/1A (34).jpg";
+import image1A35 from "@/assets/pre-wedding/1A (35).jpg";
+import image24 from "@/assets/pre-wedding/2 (4).jpg";
+import image204 from "@/assets/pre-wedding/20 (4).jpg";
+import image3 from "@/assets/pre-wedding/3.jpg";
+import image3E0A0314 from "@/assets/pre-wedding/3E0A0314.jpg";
+import image3E0A4385 from "@/assets/pre-wedding/3E0A4385.jpg";
+import image3E0A5215 from "@/assets/pre-wedding/3E0A5215.jpg";
+import image3E0A5620 from "@/assets/pre-wedding/3E0A5620.jpg";
+import image3E0A5898 from "@/assets/pre-wedding/3E0A5898.jpg";
+import image4 from "@/assets/pre-wedding/4.jpg";
+import image63 from "@/assets/pre-wedding/6 (3).jpg";
+import image9 from "@/assets/pre-wedding/9.jpg";
+import imageGURU37392 from "@/assets/pre-wedding/GURU3739-2.jpg";
+import imageGURU3950Exposure from "@/assets/pre-wedding/GURU3950-Exposure.jpg";
+import imageGURU4103 from "@/assets/pre-wedding/GURU4103.jpg";
+import imageGYFYYRFUY11 from "@/assets/pre-wedding/GYFYYRFUY1 (1).jpg";
+import imageGYFYYRFUY110 from "@/assets/pre-wedding/GYFYYRFUY1 (10).jpg";
+import imageGYFYYRFUY111 from "@/assets/pre-wedding/GYFYYRFUY1 (11).jpg";
+import imageGYFYYRFUY113 from "@/assets/pre-wedding/GYFYYRFUY1 (13).jpg";
+import imageGYFYYRFUY116 from "@/assets/pre-wedding/GYFYYRFUY1 (16).jpg";
+import imageGYFYYRFUY15 from "@/assets/pre-wedding/GYFYYRFUY1 (5).jpg";
+import image_E0A0660 from "@/assets/pre-wedding/_E0A0660.jpg";
+import image_E0A0664 from "@/assets/pre-wedding/_E0A0664.jpg";
+import image_E0A0689 from "@/assets/pre-wedding/_E0A0689.jpg";
+import image_E0A7574 from "@/assets/pre-wedding/_E0A7574.jpg";
+import image_E0A7620t from "@/assets/pre-wedding/_E0A7620t.jpg";
 
 // Create array of all imported images
 const preWeddingImages = [
-  image0E0A3180,
-  image0E0A4520,
-  image0E0A4623,
-  imageDSC00672,
-  imageDSC00708,
-  imageDSC00755,
-  imageDSC01044,
-  imageDSC01175,
-  imageDSC01699,
-  imageDSC04120,
-  imageDSC04475,
-  imageDSC05068,
-  imageDSC06704,
-  image_DSC1462,
-  image_DSC1654,
-  image_DSC1835,
-  image_DSC2001,
-  image_DSC2108,
-  image_DSC2227,
-  image_DSC6694,
-  image_DSC6920,
-  image_DSC7284,
-  image_DSC7535,
-  image_DSC7614,
-  image_E0A0448,
-  image_E0A0532,
-  image_E0A0802Edit,
-  image_E0A3041ED,
-  image_E0A7153g,
+  image01,
+  image042,
+  image053,
+  image13,
+  image18,
+  image1A34,
+  image1A35,
+  image24,
+  image204,
+  image3,
+  image3E0A0314,
+  image3E0A4385,
+  image3E0A5215,
+  image3E0A5620,
+  image3E0A5898,
+  image4,
+  image63,
+  image9,
+  imageGURU37392,
+  imageGURU3950Exposure,
+  imageGURU4103,
+  imageGYFYYRFUY11,
+  imageGYFYYRFUY110,
+  imageGYFYYRFUY111,
+  imageGYFYYRFUY113,
+  imageGYFYYRFUY116,
+  imageGYFYYRFUY15,
+  image_E0A0660,
+  image_E0A0664,
+  image_E0A0689,
+  image_E0A7574,
+  image_E0A7620t,
 ];
 
 const PreWeddingGallery = () => {

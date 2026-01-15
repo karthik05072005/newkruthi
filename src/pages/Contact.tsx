@@ -1,66 +1,71 @@
 import { useState } from "react";
-import { Phone, Mail, MapPin, MessageCircle, Send, Instagram, Facebook, Youtube } from "lucide-react";
+import { Phone, Mail, MapPin, Clock, Send, Camera, Heart, Award } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { useToast } from "@/hooks/use-toast";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import SectionHeading from "@/components/SectionHeading";
 
 const Contact = () => {
-  const { toast } = useToast();
   const [formData, setFormData] = useState({
     name: "",
-    phone: "",
     email: "",
-    message: "",
+    phone: "",
+    service: "pre-wedding",
+    date: "",
+    message: ""
   });
-  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value,
-    });
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+    const { name, value } = e.target;
+    setFormData(prev => ({
+      ...prev,
+      [name]: value
+    }));
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setIsSubmitting(true);
-
-    // Format the message for WhatsApp
-    const whatsappMessage = `New Inquiry from Kruthi Captures Website:
+    
+    const whatsappMessage = `New Inquiry from KRUTHI KAPTURES Website:
     
 Name: ${formData.name}
-Phone: ${formData.phone}
 Email: ${formData.email}
+Phone: ${formData.phone}
+Service: ${formData.service}
+Date: ${formData.date}
+Message: ${formData.message}`;
 
-Message:
-${formData.message}`;
-
-    // Encode the message for URL
+    const phoneNumber = "919876543210"; // Replace with actual WhatsApp business number
     const encodedMessage = encodeURIComponent(whatsappMessage);
-    
-    // WhatsApp business number (using the existing number from the contact info)
-    const whatsappNumber = "919743656533";
-    
-    // Create WhatsApp URL
-    const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
-    
-    // Open WhatsApp in a new tab
-    window.open(whatsappUrl, '_blank');
-    
-    // Show success message
-    toast({
-      title: "Redirecting to WhatsApp!",
-      description: "We're opening WhatsApp to send your message. Please press send in WhatsApp to submit your inquiry.",
-    });
-
-    // Reset form
-    setFormData({ name: "", phone: "", email: "", message: "" });
-    setIsSubmitting(false);
+    window.open(`https://wa.me/${phoneNumber}?text=${encodedMessage}`, "_blank");
   };
+
+  const contactInfo = [
+    {
+      icon: Phone,
+      title: "Phone",
+      value: "+91 9876543210",
+      description: "Call us for immediate assistance"
+    },
+    {
+      icon: Mail,
+      title: "Email",
+      value: "hello@kruthikaptures.com",
+      description: "Send us a message anytime"
+    },
+    {
+      icon: MapPin,
+      title: "Location",
+      value: "Bangalore, Karnataka",
+      description: "Visit our studio by appointment"
+    },
+    {
+      icon: Clock,
+      title: "Working Hours",
+      value: "Mon-Sat: 9AM - 6PM",
+      description: "We're here to serve you"
+    }
+  ];
 
   return (
     <main className="min-h-screen bg-background">
@@ -71,13 +76,13 @@ ${formData.message}`;
         <div className="container mx-auto px-6">
           <div className="text-center max-w-3xl mx-auto">
             <span className="font-body text-sm text-primary tracking-wider uppercase mb-4 block animate-fade-up">
-              Get In Touch
+              Let's Connect
             </span>
             <h1 className="font-display text-5xl md:text-7xl text-foreground mb-6 animate-fade-up delay-100">
-              Contact Us
+              Contact KRUTHI KAPTURES
             </h1>
             <p className="font-body text-muted-foreground animate-fade-up delay-200">
-              Ready to capture your special moments? Let's connect and create something beautiful together.
+              Reach out to us to discuss your photography needs. We'd love to hear about your upcoming event and create beautiful memories together.
             </p>
           </div>
         </div>
@@ -86,162 +91,164 @@ ${formData.message}`;
       {/* Contact Section */}
       <section className="py-16">
         <div className="container mx-auto px-6">
-          <div className="grid lg:grid-cols-2 gap-16">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
             {/* Contact Form */}
-            <div className="animate-fade-up">
-              <h2 className="font-display text-3xl text-foreground mb-6">Send Us a Message</h2>
-              <form onSubmit={handleSubmit} className="space-y-6">
-                <div>
-                  <label className="font-body text-sm text-muted-foreground mb-2 block">Your Name</label>
-                  <Input
-                    name="name"
-                    value={formData.name}
-                    onChange={handleChange}
-                    placeholder="John Doe"
-                    required
-                    className="bg-card border-border focus:border-primary"
-                  />
+            <div>
+              <SectionHeading 
+                title="Send a Message" 
+                subtitle="Fill out the form below and we'll get back to you within 24 hours"
+              />
+              
+              <form onSubmit={handleSubmit} className="mt-8 space-y-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div>
+                    <label htmlFor="name" className="block text-sm font-medium text-foreground mb-2">
+                      Full Name *
+                    </label>
+                    <input
+                      type="text"
+                      id="name"
+                      name="name"
+                      value={formData.name}
+                      onChange={handleChange}
+                      required
+                      className="w-full px-4 py-3 border border-border rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all duration-300 bg-background"
+                      placeholder="Enter your full name"
+                    />
+                  </div>
+                  
+                  <div>
+                    <label htmlFor="email" className="block text-sm font-medium text-foreground mb-2">
+                      Email Address *
+                    </label>
+                    <input
+                      type="email"
+                      id="email"
+                      name="email"
+                      value={formData.email}
+                      onChange={handleChange}
+                      required
+                      className="w-full px-4 py-3 border border-border rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all duration-300 bg-background"
+                      placeholder="Enter your email address"
+                    />
+                  </div>
                 </div>
-                <div>
-                  <label className="font-body text-sm text-muted-foreground mb-2 block">Phone Number</label>
-                  <Input
-                    name="phone"
-                    value={formData.phone}
-                    onChange={handleChange}
-                    placeholder="+91 98765 43210"
-                    required
-                    className="bg-card border-border focus:border-primary"
-                  />
+                
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div>
+                    <label htmlFor="phone" className="block text-sm font-medium text-foreground mb-2">
+                      Phone Number *
+                    </label>
+                    <input
+                      type="tel"
+                      id="phone"
+                      name="phone"
+                      value={formData.phone}
+                      onChange={handleChange}
+                      required
+                      className="w-full px-4 py-3 border border-border rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all duration-300 bg-background"
+                      placeholder="Enter your phone number"
+                    />
+                  </div>
+                  
+                  <div>
+                    <label htmlFor="service" className="block text-sm font-medium text-foreground mb-2">
+                      Service Interest
+                    </label>
+                    <select
+                      id="service"
+                      name="service"
+                      value={formData.service}
+                      onChange={handleChange}
+                      className="w-full px-4 py-3 border border-border rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all duration-300 bg-background"
+                    >
+                      <option value="pre-wedding">Pre-Wedding</option>
+                      <option value="wedding">Wedding</option>
+                      <option value="engagement">Engagement</option>
+                      <option value="baby-shoot">Baby Shoot</option>
+                      <option value="maternity">Maternity</option>
+                      <option value="portraits">Portraits</option>
+                      <option value="other">Other</option>
+                    </select>
+                  </div>
                 </div>
-                <div>
-                  <label className="font-body text-sm text-muted-foreground mb-2 block">Email Address</label>
-                  <Input
-                    name="email"
-                    type="email"
-                    value={formData.email}
-                    onChange={handleChange}
-                    placeholder="john@example.com"
-                    required
-                    className="bg-card border-border focus:border-primary"
-                  />
+                
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div>
+                    <label htmlFor="date" className="block text-sm font-medium text-foreground mb-2">
+                      Event Date (if known)
+                    </label>
+                    <input
+                      type="date"
+                      id="date"
+                      name="date"
+                      value={formData.date}
+                      onChange={handleChange}
+                      className="w-full px-4 py-3 border border-border rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all duration-300 bg-background"
+                    />
+                  </div>
                 </div>
+                
                 <div>
-                  <label className="font-body text-sm text-muted-foreground mb-2 block">Your Message</label>
-                  <Textarea
+                  <label htmlFor="message" className="block text-sm font-medium text-foreground mb-2">
+                    Your Message *
+                  </label>
+                  <textarea
+                    id="message"
                     name="message"
                     value={formData.message}
                     onChange={handleChange}
-                    placeholder="Tell us about your event, preferred dates, and any special requirements..."
-                    rows={5}
                     required
-                    className="bg-card border-border focus:border-primary resize-none"
-                  />
+                    rows={5}
+                    className="w-full px-4 py-3 border border-border rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all duration-300 bg-background resize-none"
+                    placeholder="Tell us about your event, vision, and any specific requirements..."
+                  ></textarea>
                 </div>
-                <Button
-                  type="submit"
-                  variant="premium"
-                  size="lg"
-                  disabled={isSubmitting}
-                  className="w-full"
-                >
-                  {isSubmitting ? "Preparing WhatsApp..." : "Send via WhatsApp"}
-                  <Send size={18} />
+                
+                <Button type="submit" size="lg" className="w-full">
+                  <Send className="w-5 h-5 mr-2" />
+                  Send Message
                 </Button>
               </form>
-              <p className="font-body text-xs text-muted-foreground mt-4 text-center">
-                By submitting this form, you'll be redirected to WhatsApp to send your message.
-              </p>
             </div>
 
             {/* Contact Info */}
-            <div className="animate-fade-up delay-200">
-              <h2 className="font-display text-3xl text-foreground mb-6">Contact Information</h2>
-              <p className="font-body text-muted-foreground mb-8">
-                Prefer to reach out directly? Here's how you can connect with us.
-              </p>
-
-              <div className="space-y-6">
-                <a
-                  href="tel:+919743656533"
-                  className="flex items-center gap-4 p-4 bg-card border border-border rounded-lg hover:border-primary transition-colors duration-300"
-                >
-                  <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center">
-                    <Phone className="w-5 h-5 text-primary" />
+            <div>
+              <SectionHeading 
+                title="Get In Touch" 
+                subtitle="Reach out to us through any of these channels"
+              />
+              
+              <div className="space-y-6 mt-8">
+                {contactInfo.map((info, index) => (
+                  <div key={index} className="flex items-start space-x-4 p-4 border border-border rounded-lg hover:bg-accent/50 transition-colors duration-300 animate-fade-up" style={{ animationDelay: `${index * 100}ms` }}>
+                    <div className="flex-shrink-0 w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center">
+                      <info.icon className="w-6 h-6 text-primary" />
+                    </div>
+                    <div>
+                      <h3 className="font-semibold text-foreground">{info.title}</h3>
+                      <p className="text-primary font-medium">{info.value}</p>
+                      <p className="text-muted-foreground text-sm">{info.description}</p>
+                    </div>
                   </div>
-                  <div>
-                    <p className="font-body text-sm text-muted-foreground">Call Us</p>
-                    <p className="font-display text-lg text-foreground">+91 97436 56533</p>
-                  </div>
-                </a>
-
-                <a
-                  href="mailto:Krithicaptures@gmail.com"
-                  className="flex items-center gap-4 p-4 bg-card border border-border rounded-lg hover:border-primary transition-colors duration-300"
-                >
-                  <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center">
-                    <Mail className="w-5 h-5 text-primary" />
-                  </div>
-                  <div>
-                    <p className="font-body text-sm text-muted-foreground">Email Us</p>
-                    <p className="font-display text-lg text-foreground">Krithicaptures@gmail.com</p>
-                  </div>
-                </a>
-
-                <a
-                  href="https://wa.me/919743656533"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-4 p-4 bg-green-500/10 border border-green-500/30 rounded-lg hover:border-green-500 transition-colors duration-300"
-                >
-                  <div className="w-12 h-12 rounded-full bg-green-500/20 flex items-center justify-center">
-                    <MessageCircle className="w-5 h-5 text-green-500" />
-                  </div>
-                  <div>
-                    <p className="font-body text-sm text-muted-foreground">WhatsApp</p>
-                    <p className="font-display text-lg text-foreground">+91 97436 56533</p>
-                  </div>
-                </a>
-
-                <div className="flex items-start gap-4 p-4 bg-card border border-border rounded-lg">
-                  <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
-                    <MapPin className="w-5 h-5 text-primary" />
-                  </div>
-                  <div>
-                    <p className="font-body text-sm text-muted-foreground">Studio Location</p>
-                    <p className="font-display text-lg text-foreground">Bangalore, Karnataka</p>
-                    <p className="font-body text-sm text-muted-foreground mt-1">India - 560001</p>
-                  </div>
-                </div>
+                ))}
               </div>
 
-              {/* Social Links */}
+              {/* Map */}
               <div className="mt-8">
-                <h3 className="font-display text-xl text-foreground mb-4">Follow Us</h3>
-                <div className="flex gap-4">
-                  <a
-                    href="https://instagram.com"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-12 h-12 rounded-full border border-border flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary transition-all duration-300"
-                  >
-                    <Instagram size={20} />
-                  </a>
-                  <a
-                    href="https://facebook.com"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-12 h-12 rounded-full border border-border flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary transition-all duration-300"
-                  >
-                    <Facebook size={20} />
-                  </a>
-                  <a
-                    href="https://youtube.com"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-12 h-12 rounded-full border border-border flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary transition-all duration-300"
-                  >
-                    <Youtube size={20} />
-                  </a>
+                <SectionHeading 
+                  title="Find Us" 
+                  subtitle="Visit our studio in Bangalore"
+                />
+                <div className="mt-4 rounded-lg overflow-hidden border border-border">
+                  <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3888.426417741801!2d77.59466017385208!3d12.97159898741874!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae1670c9b44e6d%3A0xf8dfc3e8517e4fe0!2sBangalore%2C%20Karnataka!5e0!3m2!1sen!2sin!4v1234567890123!5m2!1sen!2sin" 
+                    width="100%" 
+                    height="300" 
+                    className="border-0"
+                    title="KRUTHI KAPTURES Location"
+                    loading="lazy"
+                  ></iframe>
                 </div>
               </div>
             </div>
@@ -249,24 +256,31 @@ ${formData.message}`;
         </div>
       </section>
 
-      {/* Map Section */}
-      <section className="py-16 bg-secondary">
+      {/* CTA Section */}
+      <section className="py-24 bg-muted/30">
         <div className="container mx-auto px-6">
-          <SectionHeading
-            title="Find Us"
-            subtitle="Visit our studio in Bangalore"
-          />
-          <div className="aspect-[21/9] rounded-lg overflow-hidden border border-border">
-            <iframe
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d248849.886539092!2d77.49085452149516!3d12.954517009617722!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae1670c9b44e6d%3A0xf8dfc3e8517e4fe0!2sBengaluru%2C%20Karnataka%2C%20India!5e0!3m2!1sen!2sus!4v1700000000000!5m2!1sen!2sus"
-              width="100%"
-              height="100%"
-              style={{ border: 0, filter: "grayscale(100%) invert(92%) contrast(83%)" }}
-              allowFullScreen
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              title="Kruthi Captures Location"
+          <div className="text-center max-w-3xl mx-auto">
+            <SectionHeading 
+              title="Ready to Capture Memories?" 
+              subtitle="Let's discuss your photography needs"
             />
+            <p className="font-body text-muted-foreground text-lg mb-8">
+              Whether you're planning a wedding, celebration, or special occasion, we're here to capture your most precious moments with artistic excellence.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <Button size="xl" asChild>
+                <a href="tel:+919876543210">
+                  <Phone className="w-5 h-5 mr-2" />
+                  Call Now
+                </a>
+              </Button>
+              <Button size="xl" variant="outline" asChild>
+                <a href="mailto:hello@kruthikaptures.com">
+                  <Mail className="w-5 h-5 mr-2" />
+                  Email Us
+                </a>
+              </Button>
+            </div>
           </div>
         </div>
       </section>

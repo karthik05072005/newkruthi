@@ -1,46 +1,46 @@
 import { useState } from "react";
 import { X } from "lucide-react";
 
-// Import all maternity images
-import image0E0A4139Edit146 from "@/assets/maternity/0E0A4139 (146)-Edit.jpg";
-import image0E0A4139Edit171 from "@/assets/maternity/0E0A4139 (171)-Edit-2.jpg";
-import image0E0A4139Edit270 from "@/assets/maternity/0E0A4139 (270)-Edit.jpg";
-import image0E0A4139Edit44 from "@/assets/maternity/0E0A4139 (44)-Edit.jpg";
+// Import all new maternity images
+import image0E0A4139_18Edit2 from "@/assets/maternity/0E0A4139 (18)-Edit-2.jpg";
 import image0E0A4859 from "@/assets/maternity/0E0A4859.jpg";
-import image0E0A5012 from "@/assets/maternity/0E0A5012.jpg";
-import image3E0A2059 from "@/assets/maternity/3E0A2059-2.jpg";
+import image0E0A8256 from "@/assets/maternity/0E0A8256.jpg";
+import image3E0A4393EditEdit from "@/assets/maternity/3E0A4393-Edit-Edit.jpg";
+import image3E0A4496 from "@/assets/maternity/3E0A4496.jpg";
 import image3E0A4558Edit from "@/assets/maternity/3E0A4558-Edit.jpg";
-import image3E0A5916 from "@/assets/maternity/3E0A5916.jpg";
-import image_E0A4464 from "@/assets/maternity/_E0A4464.jpg";
-import image_E0A4569 from "@/assets/maternity/_E0A4569.jpg";
-import image_E0A4673 from "@/assets/maternity/_E0A4673.jpg";
-import image_E0A4756 from "@/assets/maternity/_E0A4756.jpg";
-import image_E0A6515 from "@/assets/maternity/_E0A6515.jpg";
-import image_E0A6544 from "@/assets/maternity/_E0A6544.jpg";
-import image_E0A6645 from "@/assets/maternity/_E0A6645.jpg";
-import image_MGL7197 from "@/assets/maternity/_MGL7197.jpg";
 import imagePad from "@/assets/maternity/pad.jpg";
+import image_E0A4459 from "@/assets/maternity/_E0A4459.jpg";
+import image_E0A4472 from "@/assets/maternity/_E0A4472.jpg";
+import image_E0A4668 from "@/assets/maternity/_E0A4668.jpg";
+import image_E0A4675 from "@/assets/maternity/_E0A4675.jpg";
+import image_E0A66601 from "@/assets/maternity/_E0A66601.jpg";
+import image_E0A6679 from "@/assets/maternity/_E0A6679.jpg";
+import image_E0A6697 from "@/assets/maternity/_E0A6697.jpg";
+import image_E0A6810 from "@/assets/maternity/_E0A6810.jpg";
+import image_E0A6838 from "@/assets/maternity/_E0A6838.jpg";
+import image_MGL7104 from "@/assets/maternity/_MGL7104.jpg";
+import image_MGL7178 from "@/assets/maternity/_MGL7178.jpg";
 
 // Create array of all imported images
 const maternityImages = [
-  image0E0A4139Edit146,
-  image0E0A4139Edit171,
-  image0E0A4139Edit270,
-  image0E0A4139Edit44,
+  image0E0A4139_18Edit2,
   image0E0A4859,
-  image0E0A5012,
-  image3E0A2059,
+  image0E0A8256,
+  image3E0A4393EditEdit,
+  image3E0A4496,
   image3E0A4558Edit,
-  image3E0A5916,
-  image_E0A4464,
-  image_E0A4569,
-  image_E0A4673,
-  image_E0A4756,
-  image_E0A6515,
-  image_E0A6544,
-  image_E0A6645,
-  image_MGL7197,
   imagePad,
+  image_E0A4459,
+  image_E0A4472,
+  image_E0A4668,
+  image_E0A4675,
+  image_E0A66601,
+  image_E0A6679,
+  image_E0A6697,
+  image_E0A6810,
+  image_E0A6838,
+  image_MGL7104,
+  image_MGL7178,
 ];
 
 const MaternityGallery = () => {

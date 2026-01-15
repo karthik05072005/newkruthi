@@ -26,29 +26,22 @@ import fashionShoot from "@/assets/fashion-shoot.jpg";
 const services = [
   {
     title: "Baby Shoot",
-    description: "Adorable baby portraits and milestone shoots that capture those precious early moments you'll treasure forever.",
-    image: "rotating-baby", // Special identifier for rotating images
+    description: "Capture the innocence and joy of your little one. Professional baby photography that preserves precious moments forever.",
+    image: "rotating-baby-shoot", // Special identifier for rotating images
     link: "/baby-shoot"
   },
   {
-    title: "Candid Wedding",
-    description: "Natural, unposed moments captured with artistic flair. We become invisible observers, documenting genuine emotions and spontaneous joy.",
-    image: "rotating-candid", // Special identifier for rotating images
-    link: "/candid-wedding"
-  },
-  {
-    title: "Engagement",
-    description: "Celebrate your commitment with beautiful engagement photography that captures the excitement and love of this special milestone.",
-    image: "rotating-engagement", // Special identifier for rotating images
-    link: "/engagement"
-  },
-  {
     title: "Maternity",
-    description: "Beautiful maternity photography celebrating the journey of motherhood. Elegant, graceful, and deeply personal.",
+    description: "Celebrate the beautiful journey of motherhood. Elegant maternity photography that honors this special time.",
     image: "rotating-maternity", // Special identifier for rotating images
     link: "/maternity"
   },
-
+  {
+    title: "Engagement",
+    description: "Document the excitement and love of your engagement. Intimate portraits that showcase your unique bond.",
+    image: "rotating-engagement", // Special identifier for rotating images
+    link: "/engagement"
+  },
   {
     title: "Pre Wedding",
     description: "Romantic pre-wedding shoots at stunning locations. Tell your love story through creative concepts and breathtaking imagery.",
@@ -61,6 +54,48 @@ const services = [
     image: "rotating-portraits", // Special identifier for rotating images
     link: "/portraits"
   },
+  {
+    title: "Candid Wedding",
+    description: "Natural, unposed moments captured with artistic flair. We become invisible observers, documenting genuine emotions and spontaneous joy.",
+    image: "rotating-candid-wedding", // Special identifier for rotating images
+    link: "/candid-wedding"
+  },
+  {
+    title: "Traditional Wedding",
+    description: "Classic wedding photography that captures all the traditional moments and rituals with timeless elegance and cultural authenticity.",
+    image: traditionalWedding,
+    link: "/traditional-wedding"
+  },
+  {
+    title: "Candid Video",
+    description: "Storytelling through motion. Cinematic videography that captures the emotions, laughter, and tears in beautiful moving pictures.",
+    image: candidVideo,
+    link: "/candid-video"
+  },
+  {
+    title: "Events",
+    description: "From corporate gatherings to milestone celebrations, we capture the essence of your special events with professional precision.",
+    image: events,
+    link: "/events"
+  },
+  {
+    title: "Birthday Shoot",
+    description: "Capture the joy and excitement of milestone birthdays with creative concepts and memorable photography.",
+    image: birthdayShoot,
+    link: "/birthday-shoot"
+  },
+  {
+    title: "Fashion Shoot",
+    description: "Artistic and commercial fashion photography that showcases style, creativity, and visual storytelling.",
+    image: fashionShoot,
+    link: "/fashion-shoot"
+  },
+  {
+    title: "Product Shoot",
+    description: "High-quality product photography for e-commerce, catalogs, and marketing materials with perfect lighting and composition.",
+    image: productShoot,
+    link: "/product-shoot"
+  }
 ];
 
 const Services = () => {
@@ -88,78 +123,60 @@ const Services = () => {
       {/* Services Grid */}
       <section className="py-16">
         <div className="container mx-auto px-6">
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {services.map((service, index) => (
               <div
-                key={service.title}
-                className="group bg-card border border-border rounded-lg overflow-hidden hover-lift animate-fade-up"
-                style={{ animationDelay: `${(index % 6) * 100}ms` }}
+                key={index}
+                className="group relative overflow-hidden rounded-xl bg-card border border-border hover:shadow-lg transition-all duration-300 animate-fade-up cursor-pointer"
+                style={{ animationDelay: `${index * 100}ms` }}
+                onClick={() => window.location.href = service.link}
               >
-                <div className="relative aspect-[4/3] overflow-hidden">
-                  {service.image === "rotating-baby" ? (
-                    <RotatingBabyShootImage />
-                  ) : service.image === "rotating-candid" ? (
-                    <RotatingCandidWeddingImage />
-                  ) : service.image === "rotating-engagement" ? (
-                    <RotatingEngagementImage />
-                  ) : service.image === "rotating-maternity" ? (
-                    <RotatingMaternityImage />
-                  ) : service.image === "rotating-pre-wedding" ? (
-                    <RotatingPreWeddingImage />
-                  ) : service.image === "rotating-portraits" ? (
-                    <RotatingPortraitsImage />
-                  ) : (
+                <div className="aspect-video bg-muted overflow-hidden">
+                  {service.image === "rotating-baby-shoot" && (
+                    <div className="w-full h-full">
+                      <RotatingBabyShootImage />
+                    </div>
+                  )}
+                  {service.image === "rotating-maternity" && (
+                    <div className="w-full h-full">
+                      <RotatingMaternityImage />
+                    </div>
+                  )}
+                  {service.image === "rotating-engagement" && (
+                    <div className="w-full h-full">
+                      <RotatingEngagementImage />
+                    </div>
+                  )}
+                  {service.image === "rotating-pre-wedding" && (
+                    <div className="w-full h-full">
+                      <RotatingPreWeddingImage />
+                    </div>
+                  )}
+                  {service.image === "rotating-portraits" && (
+                    <div className="w-full h-full">
+                      <RotatingPortraitsImage />
+                    </div>
+                  )}
+                  {service.image === "rotating-candid-wedding" && (
+                    <div className="w-full h-full">
+                      <RotatingCandidWeddingImage />
+                    </div>
+                  )}
+                  {(typeof service.image === 'string' && !service.image.startsWith('rotating-')) && (
                     <img
                       src={service.image}
                       alt={service.title}
-                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
                   )}
-                  <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent opacity-60" />
                 </div>
                 <div className="p-6">
-                  <h3 className="font-display text-2xl text-foreground mb-3">{service.title}</h3>
-                  <p className="font-body text-sm text-muted-foreground mb-4 line-clamp-3">
-                    {service.description}
-                  </p>
-                  <Link
-                    to={service.link}
-                    className="inline-flex items-center gap-2 font-body text-sm text-primary hover:gap-3 transition-all duration-300"
-                  >
-                    View Gallery
-                    <ArrowRight size={16} />
-                  </Link>
+                  <h3 className="font-display text-xl font-bold text-foreground mb-2">{service.title}</h3>
+                  <p className="text-muted-foreground mb-4">{service.description}</p>
+                  <Button variant="ghost" size="sm" className="group-hover:text-primary">
+                    Learn More <ArrowRight className="w-4 h-4 ml-2 transition-transform group-hover:translate-x-1" />
+                  </Button>
                 </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Process Section */}
-      <section className="py-24 bg-secondary">
-        <div className="container mx-auto px-6">
-          <SectionHeading
-            title="Our Process"
-            subtitle="Simple steps to capture your perfect moments"
-          />
-          <div className="grid md:grid-cols-4 gap-8 max-w-5xl mx-auto">
-            {[
-              { step: "01", title: "Consultation", description: "Discuss your vision, preferences, and requirements" },
-              { step: "02", title: "Planning", description: "Create a detailed shoot plan and timeline" },
-              { step: "03", title: "Shoot Day", description: "Capture your moments with care and creativity" },
-              { step: "04", title: "Delivery", description: "Receive beautifully edited photos and videos" },
-            ].map((item, index) => (
-              <div
-                key={item.step}
-                className="text-center animate-fade-up"
-                style={{ animationDelay: `${index * 100}ms` }}
-              >
-                <div className="w-16 h-16 mx-auto mb-4 rounded-full border-2 border-primary flex items-center justify-center">
-                  <span className="font-display text-xl text-primary">{item.step}</span>
-                </div>
-                <h3 className="font-display text-xl text-foreground mb-2">{item.title}</h3>
-                <p className="font-body text-sm text-muted-foreground">{item.description}</p>
               </div>
             ))}
           </div>
@@ -167,20 +184,25 @@ const Services = () => {
       </section>
 
       {/* CTA Section */}
-      <section className="py-24">
-        <div className="container mx-auto px-6 text-center">
-          <h2 className="font-display text-4xl text-foreground mb-6 animate-fade-up">
-            Ready to Book Your Session?
-          </h2>
-          <p className="font-body text-muted-foreground max-w-xl mx-auto mb-8 animate-fade-up delay-100">
-            Let's discuss your photography needs and create something beautiful together.
-          </p>
-          <Button variant="premium" size="xl" asChild className="animate-fade-up delay-200">
-            <Link to="/contact">
-              Get a Quote
-              <ArrowRight size={18} />
-            </Link>
-          </Button>
+      <section className="py-24 bg-muted/30">
+        <div className="container mx-auto px-6">
+          <div className="text-center max-w-3xl mx-auto">
+            <SectionHeading 
+              title="Ready to Book?" 
+              subtitle="Let's capture your special moments together"
+            />
+            <p className="font-body text-muted-foreground text-lg mb-8">
+              Have questions about our services or ready to schedule your session? Get in touch with us today to discuss your photography needs.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <Button size="xl" asChild>
+                <a href="/contact">Contact Us</a>
+              </Button>
+              <Button size="xl" variant="outline" asChild>
+                <a href="/about">Learn More</a>
+              </Button>
+            </div>
+          </div>
         </div>
       </section>
 
